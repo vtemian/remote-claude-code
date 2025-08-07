@@ -1,0 +1,16 @@
+{
+  "session_id": "8058cc00-ce74-49a7-9fbf-567ae8290ec7",
+  "messages": [
+    {
+      "role": "user",
+      "content": "explain what the project is doing",
+      "timestamp": "2025-08-07T16:15:41.245799"
+    },
+    {
+      "role": "assistant",
+      "content": "**blueprints.md** is a markdown-to-code generation system that lets developers write `.md` blueprint files and automatically generates production-ready source code from them.\n\n**Key concept:** You describe your code architecture in markdown, and Claude AI writes the actual implementation. No more boilerplate - just design.\n\n**How it works:**\n- Write blueprint files (`.md`) that describe your modules, classes, and functions\n- Run `blueprints generate` to create actual source code files  \n- Blueprint files are co-located with generated code and serve as the source of truth\n\n**Example workflow:**\n1. Write `api/tasks.md` describing your task API endpoints\n2. Run `blueprints generate api/tasks.md`  \n3. Get `api/tasks.py` with 200+ lines of production FastAPI code\n\nThe system supports both single file generation and full project generation, automatically handling imports, dependencies, and creating working applications with proper error handling and type hints.\n",
+      "timestamp": "2025-08-07T16:15:51.454202"
+    }
+  ],
+  "saved_at": "2025-08-07T16:16:01.510895"
+}

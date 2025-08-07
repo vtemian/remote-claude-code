@@ -1,0 +1,123 @@
+# .dockerignore - Optimize Docker build context for remote-claude-code
+
+# Git and version control
+.git/
+.gitignore
+.github/
+
+# Python cache and compiled files
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+.venv/
+
+# Distribution / packaging
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+pip-wheel-metadata/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+.nox/
+coverage.xml
+*.cover
+*.py,cover
+.hypothesis/
+
+# Development tools
+.mypy_cache/
+.dmypy.json
+dmypy.json
+.ruff_cache/
+
+# IDEs and editors
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# Documentation build
+docs/_build/
+site/
+
+# Local configuration and data
+config/
+data/
+logs/
+certs/
+workspace/
+*.toml.local
+*.json.local
+.env
+.env.local
+
+# Docker files (don't copy Docker files into Docker context)
+Dockerfile*
+docker-compose*.yml
+.dockerignore
+
+# Makefile and CI/CD
+Makefile
+.github/
+
+# Temporary files
+*.tmp
+*.temp
+.tmp/
+.temp/
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Logs
+*.log
+
+# Demo and test files
+demo.py
+demo/
+examples/
+
+# Backup files
+*.bak
+*.backup
+
+# Node modules (if any frontend exists)
+node_modules/
+
+# Keep only essential files for building
+# The Dockerfile will explicitly COPY what's needed

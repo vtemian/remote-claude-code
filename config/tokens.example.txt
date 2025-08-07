@@ -1,0 +1,25 @@
+# Example authentication tokens file
+# Copy this to tokens.txt and replace with your own tokens
+# Each line should contain a single authentication token
+# Lines starting with # are ignored
+
+# Development token (replace in production!)
+dev-token-12345
+
+# Production tokens (generate secure random tokens)
+# Use: openssl rand -hex 32
+# Example tokens (DO NOT USE IN PRODUCTION):
+# a1b2c3d4e5f6789012345678901234567890abcdef1234567890abcdef123456
+# fedcba0987654321098765432109876543210fedcba0987654321098765432109
+
+# Multi-user setup examples:
+# user-alice-a1b2c3d4e5f6
+# user-bob-fedcba0987654321
+# admin-token-super-secret-token
+
+# Best practices:
+# 1. Generate long, random tokens
+# 2. Use different tokens for different users/environments
+# 3. Rotate tokens regularly
+# 4. Never commit real tokens to version control
+# 5. Store this file securely with appropriate permissions (600)

@@ -1,0 +1,120 @@
+# Docker Compose configuration for remote-claude-code
+
+services:
+  # Main server service
+  remote-claude-server:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: remote-claude-code-server
+    restart: unless-stopped
+    
+    # Environment configuration
+    environment:
+      # Claude API Key (set this in production or use .env file)
+      # ANTHROPIC_API_KEY: "your-api-key-here"
+      
+      # Server configuration
+      REMOTE_CLAUDE_SERVER_HOST: "0.0.0.0"
+      REMOTE_CLAUDE_SERVER_PORT: "8080"
+      REMOTE_CLAUDE_SERVER_LOG_LEVEL: "INFO"
+      
+      # Security settings (configure for production)
+      REMOTE_CLAUDE_SERVER_REQUIRE_AUTHENTICATION: "false"  # Set to true in production
+      REMOTE_CLAUDE_SERVER_USE_TLS: "false"  # Set to true in production
+      
+      # Claude authentication settings
+      REMOTE_CLAUDE_SERVER_CLAUDE_CHECK_AUTH_ON_STARTUP: "true"
+      REMOTE_CLAUDE_SERVER_CLAUDE_REQUIRE_AUTH: "false"  # Set to true in production
+      
+      # Execution limits
+      REMOTE_CLAUDE_SERVER_MAX_CONCURRENT_EXECUTIONS: "5"
+      REMOTE_CLAUDE_SERVER_DEFAULT_COMMAND_TIMEOUT: "300.0"
+      REMOTE_CLAUDE_SERVER_MAX_COMMAND_TIMEOUT: "1800.0"
+      
+      # Session management
+      REMOTE_CLAUDE_SERVER_SESSION_TIMEOUT: "3600.0"
+      REMOTE_CLAUDE_SERVER_MAX_SESSIONS_PER_CLIENT: "5"
+    
+    # Port mapping
+    ports:
+      - "8080:8080"    # HTTP
+      - "8443:8443"    # HTTPS (when TLS is enabled)
+    
+    # Volume mounts for persistence and configuration
+    volumes:
+      # Configuration files
+      - ./config:/app/config:ro
+      
+      # Data persistence (sessions, state)
+      - ./data:/app/data
+      
+      # Log files
+      - ./logs:/app/logs
+      
+      # TLS certificates (when using HTTPS)
+      - ./certs:/app/certs:ro
+      
+      # Optional: Mount projects directory for claude-code execution
+      # - ./projects:/workspace:rw
+    
+    # Health check
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    
+    # Resource limits
+    deploy:
+      resources:
+        limits:
+          memory: 512M
+          cpus: '0.5'
+        reservations:
+          memory: 256M
+          cpus: '0.25'
+    
+    # Logging configuration
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+# Optional: Development override for local development
+  # Use: docker-compose -f docker-compose.yml -f docker-compose.dev.yml up
+  dev:
+    extends:
+      service: remote-claude-server
+    container_name: remote-claude-code-dev
+    build:
+      target: builder  # Use builder stage for faster iteration
+    volumes:
+      # Mount source code for development
+      - ./src:/app/src:ro
+      - ./config:/app/config:ro
+      - ./data:/app/data
+      - ./logs:/app/logs
+    environment:
+      REMOTE_CLAUDE_SERVER_LOG_LEVEL: "DEBUG"
+      REMOTE_CLAUDE_SERVER_REQUIRE_AUTHENTICATION: "false"
+    command: ["remote-claude-code", "server", "start", "--host", "0.0.0.0", "--port", "8080", "--verbose"]
+
+# Networks (optional)
+networks:
+  default:
+    name: remote-claude-code
+    driver: bridge
+
+# Named volumes for production deployment
+volumes:
+  config:
+    driver: local
+  data:
+    driver: local
+  logs:
+    driver: local
+  certs:
+    driver: local

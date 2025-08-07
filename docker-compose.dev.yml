@@ -1,0 +1,45 @@
+# Development override for docker-compose.yml
+# Usage: docker-compose -f docker-compose.yml -f docker-compose.dev.yml up
+
+services:
+  remote-claude-server:
+    # Use builder stage for faster development iteration
+    build:
+      target: builder
+    
+    # Development environment variables
+    environment:
+      # Claude API Key for development (can use .env file or pass directly)
+      # ANTHROPIC_API_KEY: "your-api-key-here"
+      
+      REMOTE_CLAUDE_SERVER_LOG_LEVEL: "DEBUG"
+      REMOTE_CLAUDE_SERVER_REQUIRE_AUTHENTICATION: "false"
+      
+      # Claude authentication settings for development
+      REMOTE_CLAUDE_SERVER_CLAUDE_CHECK_AUTH_ON_STARTUP: "true"
+      REMOTE_CLAUDE_SERVER_CLAUDE_REQUIRE_AUTH: "false"
+    
+    # Additional development volumes
+    volumes:
+      # Mount source code for live reloading (read-only)
+      - ./src:/app/src:ro
+      
+      # Mount development workspace
+      - ./workspace:/workspace:rw
+    
+    # Development command with verbose logging
+    command: [
+      "remote-claude-code", 
+      "server", 
+      "start", 
+      "--host", "0.0.0.0", 
+      "--port", "8080", 
+      "--verbose"
+    ]
+    
+    # More relaxed resource limits for development
+    deploy:
+      resources:
+        limits:
+          memory: 1G
+          cpus: '1.0'

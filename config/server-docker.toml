@@ -1,0 +1,57 @@
+# Docker configuration example for remote-claude-code server
+# Copy this file to config/server.toml and customize as needed
+
+[network]
+host = "0.0.0.0"  # Bind to all interfaces in container
+port = 8080       # Default HTTP port
+
+[security]
+# Enable authentication for production
+require_authentication = false  # Set to true in production
+
+# Note: TLS/SSL should be handled by a reverse proxy (nginx, traefik, etc.)
+# This application only serves HTTP traffic
+
+# Authentication (uncomment for token auth)
+# auth_tokens_file = "/app/config/tokens.txt"
+# token_expiry_time = 3600  # 1 hour
+# max_auth_attempts = 3
+# auth_lockout_time = 300   # 5 minutes
+
+[execution]
+max_concurrent_executions = 5
+default_command_timeout = 300.0   # 5 minutes
+max_command_timeout = 1800.0      # 30 minutes
+max_memory_mb = 512
+max_cpu_percent = 50
+
+[session]
+session_timeout = 3600.0          # 1 hour
+max_sessions_per_client = 5
+session_cleanup_interval = 300.0  # 5 minutes
+
+[logging]
+log_level = "INFO"  # DEBUG, INFO, WARNING, ERROR
+log_file = "/app/logs/server.log"
+max_log_size_mb = 100
+backup_count = 3
+
+[filesystem]
+# Allowed working directories
+allowed_working_dirs = [
+    "/workspace/*",
+    "/tmp/*",
+    "/app/data/*"
+]
+
+# Commands to forbid for security
+forbidden_commands = [
+    "rm", "rmdir", "dd", "mkfs", "fdisk",
+    "sudo", "su", "passwd", "chown", "chmod",
+    "mount", "umount", "systemctl", "service"
+]
+
+[sandboxing]
+enable_sandboxing = true
+# sandbox_user = "app"    # Use container user
+# sandbox_group = "app"   # Use container group
